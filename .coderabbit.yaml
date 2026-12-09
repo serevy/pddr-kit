@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://www.coderabbit.ai/integrations/schema.v2.json
+language: en-US
+reviews:
+  profile: chill
+  auto_approvals:
+    enabled: false
+  high_level_summary_in_walkthrough: true
+  enable_prompt_for_ai_agents: false
+  auto_review:
+    enabled: true
+    drafts: false
+    auto_incremental_review: true
+    auto_pause_after_reviewed_commits: 5
+    base_branches: []
+  path_instructions:
+    - path: "docs/**"
+      instructions: |
+        Flag changes that invent rationale, treat an AI proposal as human approval,
+        claim implementation or validation without evidence, or erase superseded
+        decisions instead of linking the old and new records. Check affected specs
+        and examples for consistency when a record format or status rule changes.
+    - path: "skills/pddr-recorder/**"
+      instructions: |
+        Check that the recorder preserves uncertainty, evidence, and decision
+        authority. For a behavior change, look for a corresponding eval case.
+    - path: "templates/**"
+      instructions: |
+        Check that the template matches the documented record format, including
+        the distinction between decision_status and delivery_status.
+    - path: "scripts/**"
+      instructions: |
+        Check that init and upgrade preserve consumer-owned records, settings,
+        and local edits, and that dry-run leaves the target untouched. Check
+        compatibility with previously installed Kit versions when behavior changes.
+    - path: ".github/workflows/**"
+      instructions: |
+        Flag changes that execute fork-controlled code with secrets or write
+        permissions, or allow the required validate job to be skipped on a
+        mergeable pull request.
