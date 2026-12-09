@@ -16,6 +16,18 @@ PDDR Kit is in an early design-validation stage. Issues describing real use case
 - Do not mark a proposal as accepted or validated without evidence.
 - By contributing, you agree that your contribution is licensed under the repository's MIT License.
 
+## Automatic PR review
+
+CodeRabbit gives advisory feedback in English on ready PRs targeting `main`,
+including PRs from forks. It reviews new pushes incrementally and may pause
+after five reviewed commits. A maintainer can request a review with
+`@coderabbitai review` if the bot skips a PR or pauses.
+
+The maintainer makes the merge decision after checking `validate` and
+reviewing any substantive findings. For first-time fork contributions, GitHub
+may hold Actions jobs for approval. Check the diff, especially changes to
+workflows and scripts, before approving the run.
+
 ## Optional Japanese documentation review
 
 For Japanese prose in `README.md`, `docs/adoption.md`, and `docs/skill-evaluation.md`, see the [opt-in yomiyasu review guide](docs/japanese-prose-review.md). Its workflow is manually dispatched and advisory; it is **not** an automatic PR gate or a required status check. Preserve decision authority, negations, qualifiers, identifiers and evidence while editing.
